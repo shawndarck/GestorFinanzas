@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: finansmart-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: finansmart
+    ports:
+      - "5432:5432"
+    volumes:
+      - finansmart_pg:/var/lib/postgresql/data
+
+volumes:
+  finansmart_pg:
